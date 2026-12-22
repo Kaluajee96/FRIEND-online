@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "friendonline",
+  "version": "${version}",
+  "name": "FRIEND online",
+  "description": "Internet friend list and invite client for Minecraft.",
+  "authors": ["FRIEND online"],
+  "environment": "client",
+  "entrypoints": { "client": ["com.kamat.friendonline.fabric.FriendOnlineFabric"] },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

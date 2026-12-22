@@ -1,0 +1,16 @@
+FRIEND online — build instructions
+
+This ZIP is SOURCE CODE plus a GitHub Actions build workflow. It is NOT a precompiled JAR.
+
+1. Create a new GitHub repository named friend-online.
+2. Extract this ZIP and upload/push all files and folders to the repository root.
+3. Open the repository's Actions tab.
+4. Run "Build FRIEND online" (or push to main).
+5. If a matrix build succeeds, download its JAR artifact from the workflow run.
+6. Upload only the resulting .jar files to Modrinth, with matching loader/game-version metadata.
+
+Important:
+- The current source only includes Fabric 1.21.1, Fabric 1.21.11 and Forge 1.20.1 starter targets.
+- It does not yet implement the complete online friend presence, notifications or internet relay join system.
+- Do not publish a JAR until the build succeeds and the mod is tested in Minecraft.
+- If a workflow job fails, share the error log so the source can be fixed.

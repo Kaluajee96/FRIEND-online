@@ -1,0 +1,17 @@
+plugins { id 'fabric-loom' version '1.9-SNAPSHOT' }
+version = '0.2.0'
+group = 'com.kamat'
+base { archivesName = 'friend-online-fabric-1.21.1' }
+repositories { mavenCentral() }
+dependencies {
+    minecraft 'com.mojang:minecraft:1.21.1'
+    mappings 'net.fabricmc:yarn:1.21.1+build.3:v2'
+    modImplementation 'net.fabricmc:fabric-loader:0.18.4'
+    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.102.1+1.21.1'
+}
+java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
+sourceSets.main.java.srcDirs += ['../common/src/main/java']
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand 'version': project.version }
+}
