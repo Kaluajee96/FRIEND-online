@@ -1,5 +1,5 @@
 
-name: Build FRIEND online
+name: Build FRIEND online Fabric
 
 on:
   workflow_dispatch:
@@ -17,8 +17,6 @@ jobs:
             java: 21
           - module: fabric-1.21.11
             java: 21
-          - module: forge-1.20.1
-            java: 17
 
     steps:
       - uses: actions/checkout@v4
@@ -30,13 +28,13 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
-      - name: Build MOD
+      - name: Build FRIEND online
         working-directory: ${{ matrix.module }}
         run: gradle build --no-daemon
 
-      - name: Save JAR
+      - name: Upload Fabric JAR
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.module }}-jar
+          name: ${{ matrix.module }}
           path: ${{ matrix.module }}/build/libs/*.jar
